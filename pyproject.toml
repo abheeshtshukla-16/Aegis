@@ -1,0 +1,11 @@
+[project]
+name = "aegis"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.2.6",
+    "langgraph>=1.0.7",
+    "pydantic>=2.12.5",
+]
