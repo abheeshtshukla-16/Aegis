@@ -106,6 +106,17 @@ def check_policy_node(state: AesgisState):
         return {"risk_score": risk_score, "requires_human_review": True}
     return {"risk_score": risk_score, "requires_human_review": False}
 
+def human_review_node(state: AesgisState):
+    """
+    This is the human review node, we pause BEFORE this node and when we resume this node
+    reads you Decision
+    """
+    decision = state.managers_decision
+
+    if decision == "Approve" or "approve":
+        return{"requires_human_review": False}
+    return {"requires_human_review": True}
+
 def response_node(state: AesgisState):
     """
     Chat Node,Handles Rejections,general questions adn confirmation messages
